@@ -1,7 +1,7 @@
 // Firebase Web App configuration for project: g4s--solution
 // Web API keys identify the project; protect data with Firebase Security Rules.
 export const firebaseConfig = {
-  apiKey: "AIzaSyCwiJmNuh7MifnH2LC5OuClm3ZOwX9PJQ",
+  apiKey: "AIzaSyAVR3rr5K1wcsGgoKZSgjBGAqlK4CGR_DU",
   authDomain: "g4s--solution.firebaseapp.com",
   projectId: "g4s--solution",
   storageBucket: "g4s--solution.firebasestorage.app",

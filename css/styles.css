@@ -1,0 +1,17 @@
+:root{--navy:#0B1F3A;--blue:#1769d1;--bg:#fff;--card:#f3f6fa;--text:#0B1F3A;--line:#d5deea;color-scheme:light}
+:root[data-theme=dark]{--bg:#081426;--card:#10223d;--text:#eaf1fb;--line:#27405f;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+input,select,button{font:inherit;min-height:48px;border-radius:8px;border:1px solid var(--line);padding:0 14px;background:var(--bg);color:var(--text);width:100%}
+button{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5}:focus-visible{outline:3px solid #6aa9ff;outline-offset:2px}
+.ghost,.link{width:auto;background:none;color:inherit;border-color:var(--line)}.link{border:0}
+label{display:block;margin:0 0 12px;font-weight:600}label input,label select{display:block;margin-top:4px}
+.card{background:var(--card);border-radius:14px;padding:20px;margin-bottom:16px}
+.login{min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--navy)}
+.login .card{width:min(400px,100%)}
+header{display:flex;gap:8px;align-items:center;justify-content:space-between}header div{flex:1}h2{margin:0;font-size:1.25rem}
+section{padding:16px 16px 90px;max-width:960px;margin:auto}nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--navy);padding:8px;gap:8px}nav button{background:none;border:0}nav button[aria-current]{background:var(--blue)}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+.stats b{display:block;font-size:2rem}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#toast{position:fixed;top:12px;left:12px;right:12px;margin:auto;max-width:420px;background:var(--navy);color:#fff;padding:12px;border-radius:8px}#toast:empty{display:none}@media(min-width:800px){nav;top:0;right:auto;width:200px;flex-direction:column;justify-content:start}#app>section{margin-left:max(200px,calc(50% - 380px))}}

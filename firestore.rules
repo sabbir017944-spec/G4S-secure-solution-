@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function active() { return request.auth != null && me().active == true; }
+    function admin() { return active() && me().role == 'admin'; }
+    function siteStaff(site) { return active() && me().role in ['site_incharge','supervisor','assistant'] && me().siteId == site; }
+    function pad(n) { return n < 10 ? '0' + string(n) : string(n); }
+    function local() { return request.time + duration.value(360, 'm'); }   // UTC+6
+    function today() { return string(local().year()) + '-' + pad(local().month()) + '-' + pad(local().day()); }
+
+    match /users/{id} {
+      allow read: if (request.auth != null && request.auth.uid == id) || admin() || siteStaff(resource.data.siteId);
+      allow create, update: if admin()
+        && request.resource.data.keys().hasOnly(['name','employeeId','siteId','role','active'])
+        && request.resource.data.role in ['admin','site_incharge','supervisor','assistant','guard']
+        && request.resource.data.active is bool;
+    }
+    match /attendance/{id} {
+      allow read: if admin() || (active() && resource.data.uid == request.auth.uid) || siteStaff(resource.data.siteId);
+      allow create: if active()
+        && request.resource.data.keys().hasOnly(['uid','name','employeeId','siteId','shift','date','checkIn','checkOut'])
+        && id == request.auth.uid + '_' + today()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.date == today()
+        && request.resource.data.name == me().name
+        && request.resource.data.employeeId == me().employeeId
+        && request.resource.data.siteId == me().siteId
+        && request.resource.data.shift in ['A','B','C']
+        && request.resource.data.checkIn == request.time
+        && request.resource.data.checkOut == null;
+      allow update: if active() && resource.data.uid == request.auth.uid
+        && resource.data.checkOut == null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['checkOut'])
+        && request.resource.data.checkOut == request.time;
+    }
+  }
+}

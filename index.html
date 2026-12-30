@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G4S Smart Security</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head><body>
+<main id="login" class="login" hidden>
+  <form id="loginForm" class="card">
+    <h1>G4S Smart Security</h1>
+    <label>Email<input id="email" type="email" autocomplete="username" required></label>
+    <label>Password<input id="password" type="password" autocomplete="current-password" required minlength="6"></label>
+    <button>Sign in</button>
+    <button type="button" class="link" id="reset">Forgot password?</button>
+  </form>
+</main>
+<div id="app" hidden>
+  <nav id="nav"></nav>
+  <section>
+    <header><div><h2 id="who"></h2><small id="role"></small></div>
+      <button class="ghost" id="theme">Theme</button><button class="ghost" id="logout">Sign out</button></header>
+    <div id="view" aria-live="polite"></div>
+  </section>
+</div>
+<div id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body></html>
